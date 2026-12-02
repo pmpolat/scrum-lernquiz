@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Eigenständig erstelltes, interaktives Scrum-Lernquiz mit 150 Fragen in drei Schwierigkeitsstufen.">
+<title>Scrum-Lernquiz – eigenständig erstellt</title>
+<style>
+:root{color-scheme:light;--ink:#17243b;--muted:#58677d;--paper:#f3f6fb;--card:#fff;--line:#dce4ef;--blue:#2457c5;--green:#146b45;--green-bg:#e9f7ef;--red:#a83232;--red-bg:#fff0ef;--shadow:0 12px 36px rgba(28,48,82,.08)}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}.wrap{max-width:900px;margin:0 auto;padding:36px 20px 60px}header{margin-bottom:22px}.eyebrow{font-size:.77rem;letter-spacing:.13em;text-transform:uppercase;font-weight:800;color:var(--blue)}h1{font-size:clamp(2rem,5vw,3rem);line-height:1.1;letter-spacing:-.035em;margin:.45rem 0 .65rem}.intro{color:var(--muted);max-width:68ch;margin:0}.notice{margin:18px 0 24px;padding:13px 16px;border:1px solid #e8d49a;border-radius:12px;background:#fff9e8;color:#594818;font-size:.92rem}.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);padding:clamp(20px,4vw,34px)}.controls{display:flex;align-items:end;gap:14px;flex-wrap:wrap}.control{display:grid;gap:6px;min-width:0;flex:1 1 240px}label{font-weight:700;font-size:.9rem}select,button{font:inherit}select{width:100%;min-width:0;border:1px solid #bdc9da;border-radius:10px;padding:10px 12px;background:white;color:var(--ink)}button{border:0;border-radius:10px;padding:11px 16px;font-weight:750;cursor:pointer;transition:background .15s,transform .15s}button:focus-visible,select:focus-visible{outline:3px solid #8db4ff;outline-offset:2px}.primary{background:var(--blue);color:#fff}.primary:hover{background:#193e92}.quiet{background:#eaf0fa;color:var(--ink)}.quiet:hover{background:#dce7f7}.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}.small{font-size:.9rem;color:var(--muted)}.progress-track{height:9px;border-radius:9px;background:#e8edf5;overflow:hidden;margin:12px 0 26px}.progress-fill{height:100%;width:0;background:linear-gradient(90deg,#326cdb,#6a91e4);transition:width .2s}.badges{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}.badge{display:inline-flex;align-items:center;border-radius:999px;background:#edf2fc;color:#284f9d;padding:4px 10px;font-size:.78rem;font-weight:800}.badge.topic{background:#f0f2f5;color:#455266}.question{font-size:clamp(1.25rem,3vw,1.7rem);line-height:1.35;margin:0 0 20px}.answers{display:grid;gap:10px}.answer{width:100%;text-align:left;background:#fff;color:var(--ink);border:1px solid var(--line);padding:14px 16px;display:flex;gap:12px;align-items:flex-start}.answer:hover:not(:disabled){border-color:#8da9dc;background:#f8faff}.answer:disabled{cursor:default;opacity:1}.letter{flex:0 0 27px;height:27px;border-radius:50%;display:grid;place-items:center;background:#edf1f8;color:#46566f;font-size:.84rem}.answer.selected{border-color:var(--blue);box-shadow:0 0 0 2px #dce8ff}.answer.correct{border-color:#77bd97;background:var(--green-bg);color:#124d35}.answer.incorrect{border-color:#e3a19b;background:var(--red-bg);color:#752722}.feedback{margin-top:16px;border-radius:12px;padding:14px 16px}.feedback.good{background:var(--green-bg);color:#124d35}.feedback.bad{background:var(--red-bg);color:#752722}.feedback b{display:block;margin-bottom:3px}.navigation{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:22px}.nav-right{display:flex;gap:9px}.hidden{display:none!important}.results{text-align:center}.score{font-size:clamp(2.5rem,9vw,4.5rem);font-weight:850;letter-spacing:-.05em;line-height:1.1;margin:14px 0 4px}.result-summary{font-size:1.1rem;color:var(--muted)}.level-results{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:25px 0}.level-box{padding:14px 10px;background:#f4f7fc;border-radius:12px}.level-box b{display:block;font-size:1.15rem}.review{text-align:left;margin-top:30px;border-top:1px solid var(--line);padding-top:22px}.review h2{font-size:1.2rem}.review-item{border-top:1px solid var(--line);padding:14px 0}.review-item p{margin:6px 0}.correct-text{color:var(--green);font-weight:700}.wrong-text{color:var(--red);font-weight:700}.footer{margin-top:22px;text-align:center;color:var(--muted);font-size:.84rem}.noscript{padding:12px;background:var(--red-bg);color:var(--red);border-radius:10px}@media(max-width:600px){.wrap{padding:24px 14px 42px}.panel{padding:20px 16px}.level-results{grid-template-columns:1fr}.control{flex-basis:100%}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<div class="eyebrow">Interaktives Lernmaterial · 150 Fragen</div>
+<h1>Scrum-Lernquiz</h1>
+<p class="intro">Prüfe dein Verständnis von Scrum und agiler Zusammenarbeit. Wähle ein Level oder mische alle drei.</p>
+</header>
+<p class="notice">Eigenständig erstelltes Lernmaterial. Keine offizielle Prüfungsvorbereitung und kein Zertifizierungsangebot.</p>
+<noscript><p class="noscript">Zum Verwenden des Quiz muss JavaScript aktiviert sein. Die Datei arbeitet vollständig lokal und lädt keine externen Inhalte.</p></noscript>
+<main>
+<p id="storageStatus" class="notice hidden" role="status" aria-live="polite"></p>
+<section id="setup" class="panel" aria-labelledby="setup-title">
+<h2 id="setup-title">Quiz einrichten</h2>
+<div class="controls">
+<div class="control"><label for="mode">Modus</label><select id="mode"><option value="learn">Lernmodus</option><option value="exam">Prüfungsmodus</option></select></div>
+<div class="control"><label for="level">Level</label><select id="level"><option value="Alle">Alle Level (150 Fragen)</option><option value="Leicht">Leicht (50 Fragen)</option><option value="Mittel">Mittel (50 Fragen)</option><option value="Schwer">Schwer (50 Fragen)</option></select></div>
+<button id="start" class="primary" type="button">Quiz starten</button>
+<button id="resume" class="quiet" type="button" disabled>Fortsetzen</button>
+</div>
+<p class="small">Im Lernmodus zeigt „Weiter“ zuerst die Lösung. Im Prüfungsmodus erscheint die Auswertung am Ende.</p>
+<p class="small">Einzeldatei, offline nutzbar und ohne Registrierung oder Bezahlung. „Fortsetzen“ lädt den gespeicherten Stand der gewählten Stufe und des gewählten Modus.</p>
+</section>
+<section id="play" class="panel hidden" aria-label="Quizfrage">
+<div class="controls" aria-label="Einstellungen während des Quiz">
+<div class="control"><label for="activeMode">Modus</label><select id="activeMode"><option value="learn">Lernmodus</option><option value="exam">Prüfungsmodus</option></select></div>
+<div class="control"><label for="activeLevel">Level</label><select id="activeLevel"><option value="Alle">Alle Level (150 Fragen)</option><option value="Leicht">Leicht (50 Fragen)</option><option value="Mittel">Mittel (50 Fragen)</option><option value="Schwer">Schwer (50 Fragen)</option></select></div>
+</div>
+<div class="topbar"><strong id="counter"></strong><span id="answered" class="small" aria-live="polite"></span></div>
+<div class="progress-track" role="progressbar" aria-label="Beantwortete Fragen" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="progress-fill" id="progress"></div></div>
+<div class="badges"><span id="levelBadge" class="badge"></span><span id="topicBadge" class="badge topic"></span><span id="modeBadge" class="badge"></span></div>
+<h2 id="question" class="question"></h2>
+<div id="answers" class="answers" role="group" aria-label="Antwortmöglichkeiten"></div>
+<div id="feedback" class="feedback hidden" aria-live="polite"></div>
+<div class="navigation"><button id="restart" class="quiet" type="button">Neu starten</button><div class="nav-right"><button id="previous" class="quiet" type="button">Zurück</button><button id="next" class="primary" type="button">Weiter</button><button id="finish" class="primary hidden" type="button">Auswerten</button></div></div>
+</section>
+<section id="result" class="panel hidden" aria-labelledby="result-title"></section>
+</main>
+<div class="footer">Dein Lernstand wird lokal in diesem Browser gespeichert und nicht auf andere Geräte übertragen.</div>
+</div>
+<script>
+'use strict';
+const OPTIONS={
+ roles:['Product Owner','Scrum Master','Developers','Stakeholder'],
+ events:['Sprint Planning','Daily Scrum','Sprint Review','Sprint Retrospective'],
+ artifacts:['Product Backlog','Sprint Backlog','Inkrement','Definition of Done'],
+ commitments:['Product Goal','Sprint Goal','Definition of Done','Sprint Backlog'],
+ values:['Mut','Fokus','Offenheit','Respekt'],
+ pillars:['Transparenz','Überprüfung','Anpassung','Planung'],
+ approach:['Iterativ und inkrementell arbeiten','Einmal planen und bis zum Ende unverändert ausführen','Einzelne Personen nach Auslastung steuern','Alle Änderungen bis zum Projektabschluss sammeln'],
+ adjust:['Mit dem Product Owner den Umfang neu abstimmen und Sprint-Ziel sowie Qualität schützen','Die ursprüngliche Aufgabenliste ungeachtet neuer Erkenntnisse erzwingen','Die Definition of Done absenken, damit mehr Arbeit als fertig gilt','Stakeholder einzelne Developers direkt umsteuern lassen'],
+ improvement:['Eine konkrete, kleine Verbesserung vereinbaren und ihre Wirkung prüfen','Möglichst viele Verbesserungen gleichzeitig beschließen','Einzelne Personen für das Problem verantwortlich machen','Das Thema aus der Zusammenarbeit ausklammern'],
+ strategy:['Erwarteten Wert, Produktziel, Risiken und neue Evidenz abwägen und die Entscheidung transparent machen','Der lautesten Interessengruppe folgen, ohne Auswirkungen abzuwägen','Alle Vorschläge gleichzeitig als höchste Priorität behandeln','Das bisherige Ziel unabhängig von neuen Erkenntnissen unverändert lassen'],
+ quality:['Den tatsächlichen Qualitätszustand offenlegen und notwendige Arbeit mit dem Product Owner einplanen','Arbeit als fertig markieren, um eine Prognose zu erfüllen','Qualitätskriterien bis nach der Veröffentlichung aussetzen','Unfertige Arbeit ohne Prüfung in ein Inkrement aufnehmen'],
+ coordination:['Abhängigkeiten früh sichtbar machen, gemeinsam planen und Integration fortlaufend ermöglichen','Übergaben bis zum gemeinsamen Release aufschieben','Jedes Team mit einer unvereinbaren Qualitätsdefinition arbeiten lassen','Abhängigkeiten verbergen, damit die Planung unverändert bleibt'],
+ metrics:['Kennzahlen mit Kontext, Produktwirkung und Qualitätssignalen interpretieren','Einzelpersonen anhand der Kennzahl sortieren','Die Kennzahl unabhängig von ihrem Zweck maximieren','Rückmeldungen durch die Kennzahl ersetzen'],
+ learning:['Eine überprüfbare Annahme mit kleinem Schritt testen und anhand der Ergebnisse anpassen','Eine große Lösung vollständig umsetzen, bevor Feedback eingeholt wird','Widersprechende Daten ignorieren, um den Plan zu schützen','Jede Unsicherheit durch zusätzliche Dokumente beseitigen'],
+ forecast:['Eine bedingte Prognose samt Annahmen und Risiken teilen und mit neuen Erkenntnissen aktualisieren','Ein verbindliches Datum ohne Kenntnis der Risiken versprechen','Unsicherheit aus Berichten entfernen, um Sicherheit zu vermitteln','Jede Planung ablehnen, weil Prognosen nie exakt sind'],
+ team:['Entscheidungsspielräume klären und den Developers ermöglichen, ihre Arbeit selbst zu organisieren','Jede Aufgabe zentral einzelnen Personen zuweisen','Alle Entscheidungen ohne Leitplanken dem Team überlassen','Selbstmanagement durch tägliche Einzelkontrolle ersetzen'],
+ release:['Veröffentlichung anhand von Produktwert und Risiko entscheiden; ein DoD-konformes Inkrement muss nicht automatisch sofort live gehen','Jede fertige Änderung sofort ohne Prüfung veröffentlichen','Ein Inkrement erst am Projektende herstellen','Eine Freigabe mit der Definition of Done gleichsetzen'],
+};
+const DATA=[
+["Leicht","Rollen","Wer ist für die Maximierung des Produktwerts rechenschaftspflichtig?","roles",0,"Diese Verantwortung liegt beim Product Owner."],
+["Leicht","Rollen","Wer unterstützt Scrum-Verständnis und die Wirksamkeit des Scrum-Teams?","roles",1,"Der Scrum Master fördert Scrum und hilft, Hindernisse zu bearbeiten."],
+["Leicht","Rollen","Wer organisiert die tägliche Arbeit zur Erstellung eines Inkrements?","roles",2,"Die Developers managen die Arbeit im Sprint selbst."],
+["Leicht","Rollen","Wer bringt im Sprint Review Perspektiven aus Markt, Nutzung oder Organisation ein?","roles",3,"Stakeholder liefern Rückmeldungen und Kontext zum Produkt."],
+["Leicht","Rollen","Wer verantwortet die effektive Verwaltung des Product Backlogs?","roles",0,"Der Product Owner ist für Inhalt, Verständlichkeit und Reihenfolge verantwortlich."],
+["Leicht","Rollen","Wer entscheidet, wie die ausgewählte Arbeit im Sprint umgesetzt wird?","roles",2,"Die Developers bestimmen selbst, wie sie das Sprint-Ziel erreichen."],
+["Leicht","Rollen","Wer hilft einer Organisation, Scrum einzuführen und Hindernisse im Umfeld zu erkennen?","roles",1,"Der Scrum Master unterstützt Scrum auch außerhalb des Teams."],
+["Leicht","Rollen","Wer priorisiert Produktarbeit, wenn neue Erkenntnisse eintreffen?","roles",0,"Der Product Owner ordnet das Product Backlog anhand des Produktwerts."],
+["Leicht","Ereignisse","In welchem Ereignis wird das Sprint-Ziel für den bevorstehenden Sprint geplant?","events",0,"Im Sprint Planning plant das gesamte Scrum-Team die Arbeit des Sprints."],
+["Leicht","Ereignisse","Welches tägliche Ereignis nutzen Developers, um den Plan zum Sprint-Ziel anzupassen?","events",1,"Das Daily Scrum ist ein kurzes Planungsgespräch der Developers."],
+["Leicht","Ereignisse","Wann prüfen Scrum-Team und Stakeholder gemeinsam das Ergebnis und mögliche nächste Schritte?","events",2,"Das Sprint Review dient der gemeinsamen Prüfung und Anpassung."],
+["Leicht","Ereignisse","Welches Ereignis richtet den Blick auf Zusammenarbeit und Verbesserungen?","events",3,"In der Sprint Retrospective plant das Team Verbesserungen seiner Wirksamkeit."],
+["Leicht","Ereignisse","Welches Ereignis beginnt den Sprint?","events",0,"Das Sprint Planning eröffnet den Sprint."],
+["Leicht","Ereignisse","Welches Ereignis ist auf höchstens 15 Minuten begrenzt?","events",1,"Das Daily Scrum hat eine Zeitbegrenzung von 15 Minuten."],
+["Leicht","Ereignisse","Bei welchem Ereignis werden Fortschritt und Umfeld des Produkts besprochen?","events",2,"Das Sprint Review betrachtet den Produktfortschritt mit Stakeholdern."],
+["Leicht","Ereignisse","Bei welchem Ereignis fragt das Team, was im nächsten Sprint besser laufen könnte?","events",3,"Die Retrospektive leitet konkrete Verbesserungen ab."],
+["Leicht","Artefakte","Wo steht die geordnete Liste bekannter Produktarbeit?","artifacts",0,"Das Product Backlog entwickelt sich mit neuen Erkenntnissen weiter."],
+["Leicht","Artefakte","Welches Artefakt enthält das Sprint-Ziel, die ausgewählten Einträge und den Arbeitsplan?","artifacts",1,"Diese Bestandteile bilden zusammen das Sprint Backlog."],
+["Leicht","Artefakte","Wie heißt ein nutzbarer Schritt zum Produkt, der die Definition of Done erfüllt?","artifacts",2,"Ein Inkrement ergänzt vorherige Arbeit und ist nutzbar."],
+["Leicht","Artefakte","Welcher gemeinsame Maßstab beschreibt, wann Arbeit als Teil eines Inkrements fertig ist?","artifacts",3,"Die Definition of Done schafft ein gemeinsames Verständnis von Qualität."],
+["Leicht","Artefakte","Welches Artefakt wird anhand von Wert und neuen Informationen neu geordnet?","artifacts",0,"Der Product Owner hält die Reihenfolge des Product Backlogs aktuell."],
+["Leicht","Artefakte","Welches Artefakt wird von den Developers im Sprint laufend angepasst?","artifacts",1,"Die Developers aktualisieren ihr Sprint Backlog, sobald sie mehr lernen."],
+["Leicht","Artefakte","Was ergänzt bestehende Produktarbeit zu einem nutzbaren Ergebnis?","artifacts",2,"Das Inkrement baut auf früheren Inkrementen auf."],
+["Leicht","Artefakte","Welcher Maßstab entscheidet, ob Arbeit bereits Teil eines Inkrements sein darf?","artifacts",3,"Nur Arbeit, die die Definition of Done erfüllt, gehört zum Inkrement."],
+["Leicht","Verpflichtungen","Welche Verpflichtung beschreibt einen längerfristigen angestrebten Produktzustand?","commitments",0,"Das Product Goal gibt der Produktentwicklung eine längerfristige Richtung."],
+["Leicht","Verpflichtungen","Welche Verpflichtung gibt der Sprint-Arbeit einen gemeinsamen Zweck?","commitments",1,"Das Sprint Goal schafft Fokus und Kohärenz für den Sprint."],
+["Leicht","Verpflichtungen","Welche Verpflichtung sichert ein gemeinsames Verständnis von Produktqualität?","commitments",2,"Die Definition of Done beschreibt den Qualitätszustand eines Inkrements."],
+["Leicht","Verpflichtungen","Welche Verpflichtung gehört zum Product Backlog?","commitments",0,"Das Product Goal ist die Verpflichtung des Product Backlogs."],
+["Leicht","Verpflichtungen","Welche Verpflichtung gehört zum Sprint Backlog?","commitments",1,"Das Sprint Goal ist die Verpflichtung des Sprint Backlogs."],
+["Leicht","Verpflichtungen","Welche Verpflichtung gehört zum Inkrement?","commitments",2,"Die Definition of Done ist die Verpflichtung des Inkrements."],
+["Leicht","Verpflichtungen","Welches Konzept beschreibt den gemeinsamen Arbeitsplan der Developers?","commitments",3,"Das Sprint Backlog hält Ziel, Auswahl und Plan fest."],
+["Leicht","Scrum-Werte","Welcher Wert hilft, schwierige Probleme offen anzusprechen?","values",0,"Mut unterstützt das Team dabei, Herausforderungen nicht zu verschweigen."],
+["Leicht","Scrum-Werte","Welcher Wert richtet Aufmerksamkeit auf das wichtigste gemeinsame Ziel?","values",1,"Fokus hilft, die Sprint-Arbeit am Sprint-Ziel auszurichten."],
+["Leicht","Scrum-Werte","Welcher Wert unterstützt transparente Gespräche über Arbeit und Hindernisse?","values",2,"Offenheit macht Informationen und unterschiedliche Sichtweisen zugänglich."],
+["Leicht","Scrum-Werte","Welcher Wert bedeutet, Fähigkeiten und Perspektiven anderer anzuerkennen?","values",3,"Respekt behandelt Teammitglieder als eigenverantwortliche Fachleute."],
+["Leicht","Scrum-Werte","Welcher Wert ermutigt dazu, trotz Unsicherheit das Richtige zu tun?","values",0,"Mut zeigt sich im verantwortungsvollen Umgang mit schwierigen Situationen."],
+["Leicht","Scrum-Werte","Welcher Wert hilft dem Team, nicht zu viele Dinge gleichzeitig zu verfolgen?","values",1,"Fokus begrenzt Ablenkung und hält die Arbeit auf das Ziel ausgerichtet."],
+["Leicht","Scrum-Werte","Welcher Wert ermöglicht es, Fehler und Unsicherheit früh sichtbar zu machen?","values",2,"Offenheit ist eine Grundlage für gemeinsames Lernen."],
+["Leicht","Scrum-Werte","Welcher Wert fördert eine sachliche Diskussion bei unterschiedlichen Meinungen?","values",3,"Respekt ermöglicht Auseinandersetzung ohne Abwertung."],
+["Leicht","Empirie","Welche Säule macht Arbeit und Zustand verständlich sichtbar?","pillars",0,"Transparenz ermöglicht eine gemeinsame Sicht auf die Realität."],
+["Leicht","Empirie","Welche Säule bedeutet, Ergebnisse und Fortschritt regelmäßig zu betrachten?","pillars",1,"Überprüfung vergleicht Beobachtungen mit Zielen und Erwartungen."],
+["Leicht","Empirie","Welche Säule hilft, einen Plan anhand neuer Erkenntnisse zu verändern?","pillars",2,"Anpassung folgt auf eine Prüfung, die neuen Handlungsbedarf zeigt."],
+["Leicht","Empirie","Was muss sichtbar sein, damit Arbeit verlässlich überprüft werden kann?","pillars",0,"Transparenz ist die Voraussetzung für eine gemeinsame, fundierte Überprüfung."],
+["Leicht","Agile Grundlagen","Wie liefert Scrum typischerweise frühe Ergebnisse und Lerngelegenheiten?","approach",0,"Iterative und inkrementelle Arbeit schafft wiederholt prüfbare Schritte."],
+["Leicht","Agile Grundlagen","Welche Arbeitsweise passt am besten zu häufigem Feedback?","approach",0,"Kurze Liefer- und Lernzyklen erlauben Anpassungen auf Basis von Feedback."],
+["Leicht","Agile Grundlagen","Was ist eine sinnvolle Reaktion auf eine neue, relevante Produktinformation?","approach",0,"Agile Teams prüfen Annahmen und passen ihre nächsten Schritte an."],
+["Leicht","Agile Grundlagen","Welche Arbeitsweise hilft, ein Produkt in kleinen, überprüfbaren Schritten weiterzuentwickeln?","approach",0,"Iterative und inkrementelle Arbeit schafft wiederholt prüfbare Schritte."],
+["Leicht","Agile Grundlagen","Welcher Ansatz lässt ein Team seine Lösungen regelmäßig prüfen und anpassen?","approach",0,"Kurze Lernzyklen ermöglichen es, die Arbeit auf Basis von Ergebnissen anzupassen."],
+["Leicht","Agile Grundlagen","Wie sollte ein Team mit einer widerlegten Annahme umgehen?","approach",0,"Empirisches Lernen nutzt neue Erkenntnisse, um die Arbeit anzupassen."],
+["Leicht","Verpflichtungen","Das Team hat sein bisheriges Product Goal erreicht. Welche Verpflichtung gibt der Produktentwicklung eine neue Richtung?","commitments",0,"Ein neues Product Goal kann den angestrebten zukünftigen Produktzustand beschreiben."],
+["Mittel","Produktverantwortung","Stakeholder verlangen gleichzeitig die höchste Priorität für verschiedene Ideen. Wer ordnet die Product-Backlog-Arbeit?","roles",0,"Der Product Owner wägt die Anliegen ab und macht die Reihenfolge nachvollziehbar."],
+["Mittel","Selbstmanagement","Während des Sprints muss das Team den Arbeitsplan wegen einer Abwesenheit neu ordnen. Wer entscheidet darüber?","roles",2,"Die Developers passen den Plan selbst an und stimmen nötige Umfangsänderungen ab."],
+["Mittel","Hindernisse","Eine Teamregel verhindert, dass Probleme früh sichtbar werden. Wer unterstützt das Team dabei, sie zu verändern?","roles",1,"Der Scrum Master hilft Team und Organisation, Hindernisse zu beseitigen."],
+["Mittel","Stakeholder","Wer sollte Nutzungsdaten in die gemeinsame Produktdiskussion einbringen?","roles",3,"Stakeholder können relevante Erkenntnisse und Rückmeldungen beitragen."],
+["Mittel","Arbeitsverteilung","Ein Product Owner möchte Aufgaben einzelnen Developers zuteilen. Wer plant die Umsetzung?","roles",2,"Die Developers entscheiden, wie sie ausgewählte Arbeit erledigen."],
+["Mittel","Produktwert","Wer trifft die finale Entscheidung zur Reihenfolge des Product Backlogs?","roles",0,"Der Product Owner trägt die klare Verantwortung für diese Reihenfolge."],
+["Mittel","Scrum im Umfeld","Eine Abteilung versteht Scrum als reine Statuskontrolle. Wer kann Scrum-Verständnis fördern?","roles",1,"Der Scrum Master unterstützt Scrum-Verständnis auch in der Organisation."],
+["Mittel","Produktfeedback","Wer hilft im Sprint Review, Annahmen über Markt und Nutzende zu überprüfen?","roles",3,"Stakeholder können wichtige Außenperspektiven zur Produktentwicklung beisteuern."],
+["Mittel","Sprint Planning","Ein Team möchte Ziel, Auswahl und Arbeitsplan für den nächsten Sprint abstimmen. Welches Ereignis passt?","events",0,"Das gesamte Scrum-Team arbeitet im Sprint Planning an diesen drei Themen."],
+["Mittel","Tagesplanung","Developers müssen täglich den Fortschritt zum Sprint-Ziel prüfen und ihre Zusammenarbeit anpassen. Welches Ereignis?","events",1,"Das Daily Scrum ist das tägliche Ereignis der Developers zur Plananpassung."],
+["Mittel","Feedback","Ein Inkrement ist fertig und die nächste Produktentscheidung ist offen. Welches Ereignis unterstützt den Dialog?","events",2,"Im Sprint Review besprechen Scrum-Team und Stakeholder Ergebnis und nächste Schritte."],
+["Mittel","Teamlernen","Das Team will herausfinden, warum Prüfungen immer spät beginnen. Welches Ereignis ist geeignet?","events",3,"Die Retrospektive untersucht Zusammenarbeit und vereinbart Verbesserungen."],
+["Mittel","Sprint Planning","Zu Beginn eines Sprints fehlen ein gemeinsames Ziel und eine realistische Auswahl. Welches Ereignis soll sie klären?","events",0,"Das Sprint Planning schafft einen Plan für den bevorstehenden Sprint."],
+["Mittel","Qualitätsverbesserung","Das Team möchte nach einem Sprint seine Arbeitsweise anpassen. Wann geschieht das?","events",3,"Die Sprint Retrospective ist auf die kontinuierliche Verbesserung ausgerichtet."],
+["Mittel","Stakeholderdialog","Neue Marktbedingungen machen den Produktplan fraglich. Bei welchem Ereignis prüfen Team und Stakeholder die Richtung?","events",2,"Das Sprint Review berücksichtigt Fortschritt und veränderte Rahmenbedingungen."],
+["Mittel","Tägliche Zusammenarbeit","Welche Sitzung sollte nicht zu einem langen Bericht an eine Führungskraft werden?","events",1,"Das Daily Scrum dient den Developers, nicht der Statuskontrolle durch Außenstehende."],
+["Mittel","Backlogpflege","Ein Eintrag ist zu groß und enthält offene Fragen. Was sollte das Team gemeinsam verfeinern?","artifacts",0,"Refinement verbessert Product-Backlog-Einträge, ohne ein eigenes Artefakt zu erzeugen."],
+["Mittel","Sprintplan","Eine neue Erkenntnis verändert den Tagesplan. Wo machen Developers die Anpassung sichtbar?","artifacts",1,"Das Sprint Backlog ist der Arbeitsplan der Developers und wird fortlaufend angepasst."],
+["Mittel","Produktqualität","Ein fertiges Produktstück lässt sich nicht nutzen, weil eine Qualitätsprüfung fehlt. Was fehlt?","artifacts",3,"Die Arbeit erfüllt die Definition of Done nicht und zählt daher nicht zum Inkrement."],
+["Mittel","Inkrement","Mehrere DoD-konforme Änderungen werden integriert. Wie heißt das Ergebnis?","artifacts",2,"Das Inkrement verbindet nutzbare Arbeit mit vorherigen Inkrementen."],
+["Mittel","Transparenz","Welche Information hilft Stakeholdern, die Reihenfolge geplanter Produktarbeit zu verstehen?","artifacts",0,"Das Product Backlog macht bekannte Produktarbeit und ihre Ordnung sichtbar."],
+["Mittel","Sprintfortschritt","Ein Taskboard zeigt nur Teamarbeit dieses Sprints. Welches Artefakt wird darin typischerweise abgebildet?","artifacts",1,"Das Sprint Backlog enthält Sprint-Ziel, ausgewählte Arbeit und den Umsetzungsplan."],
+["Mittel","Definition of Done","Ein Team kennzeichnet ungetestete Arbeit als erledigt. Welcher gemeinsame Maßstab muss geprüft werden?","artifacts",3,"Die Definition of Done bestimmt, ob ein Ergebnis tatsächlich fertig ist."],
+["Mittel","Integrierte Arbeit","Ein Sprint endet mit einem geprüften, nutzbaren Produktfortschritt. Welches Artefakt liegt vor?","artifacts",2,"Ein Inkrement ist ein konkreter, nutzbarer Schritt am Produkt."],
+["Mittel","Produktziel","Eine kurzfristige Idee soll die langfristige Produktausrichtung nicht verdrängen. Welche Verpflichtung bietet Orientierung?","commitments",0,"Das Product Goal beschreibt den angestrebten zukünftigen Produktzustand."],
+["Mittel","Sprintziel","Eine Sprint-Auswahl wirkt wie eine lose Sammlung unabhängiger Tickets. Was sollte den gemeinsamen Zweck klären?","commitments",1,"Das Sprint Goal verbindet die Sprint-Arbeit durch ein gemeinsames Ergebnis."],
+["Mittel","Gemeinsame Qualität","Zwei Teams liefern zum selben Produkt, aber eines prüft weniger. Welche Verpflichtung sollte gemeinsam gelten?","commitments",2,"Eine gemeinsame Definition of Done schafft einen einheitlichen Qualitätsmaßstab."],
+["Mittel","Sprint Backlog","Welches Konzept gibt dem Sprint Backlog Kohärenz und Flexibilität?","commitments",1,"Das Sprint Goal beschreibt, warum die ausgewählte Arbeit wertvoll ist."],
+["Mittel","Product Backlog","Welche Verpflichtung unterstützt Entscheidungen über eine längerfristige Produktentwicklung?","commitments",0,"Das Product Goal setzt eine Richtung, an der nächste Schritte gemessen werden können."],
+["Mittel","Nutzbarkeit","Eine Funktion ist technisch fast abgeschlossen. Welcher Qualitätsmaßstab entscheidet, ob sie zum Inkrement zählt?","commitments",2,"Nur Arbeit, die die Definition of Done erfüllt, gehört zum Inkrement."],
+["Mittel","Sprintsteuerung","Eine neue kleine Arbeit passt zum Sprint-Ziel, aber verdrängt eine andere Aufgabe. Was ist die passende Reaktion?","adjust",0,"Developers und Product Owner können den Umfang aushandeln und das Ziel schützen."],
+["Mittel","Neue Erkenntnisse","Ein Test widerlegt eine technische Annahme mitten im Sprint. Wie sollte das Team reagieren?","adjust",0,"Der Umsetzungsplan kann auf neue Erkenntnisse reagieren, ohne Qualität zu opfern."],
+["Mittel","Dringende Anfrage","Eine Stakeholderin verlangt eine Zusatzfunktion während des Sprints. Was sollte geschehen?","adjust",0,"Änderungen werden mit dem Product Owner geklärt und im Bezug zum Sprint-Ziel bewertet."],
+["Mittel","Qualität","Das Team kann mehr Umfang liefern, wenn es Prüfungen auslässt. Welche Entscheidung ist richtig?","adjust",2,"Die Definition of Done darf nicht abgesenkt werden, um eine Umfangsprognose zu retten."],
+["Mittel","Zielschutz","Eine Änderung gefährdet das Sprint-Ziel. Was sollten Developers und Product Owner zuerst tun?","adjust",0,"Sie prüfen Optionen und Auswirkungen, statt das gemeinsame Ziel stillschweigend aufzugeben."],
+["Mittel","Plananpassung","Eine Abhängigkeit fällt weg und eröffnet eine bessere Lösung. Wie geht das Team vor?","adjust",0,"Ein Sprintplan darf sich ändern, wenn die Anpassung transparent und zielorientiert erfolgt."],
+["Mittel","Stakeholderanfrage","Eine Zusatzaufgabe wird direkt an eine einzelne Entwicklerin adressiert. Was ist die beste nächste Handlung?","adjust",3,"Die Teamorganisation und der Product Owner sollten einbezogen werden, statt Arbeit direkt zuzuteilen."],
+["Mittel","Umfang","Ein Eintrag erweist sich als größer als erwartet. Wie reagiert das Team verantwortungsvoll?","adjust",0,"Der Umfang lässt sich neu abstimmen; Qualität und Sprint-Ziel bleiben wichtige Leitplanken."],
+["Mittel","Hindernis","Eine externe Störung macht den Sprintplan teilweise unrealistisch. Was sollte das Team tun?","adjust",0,"Sichtbare Veränderungen ermöglichen dem Team, gemeinsam einen realistischen Plan zu finden."],
+["Mittel","Wertentscheidung","Eine neue Funktion klingt attraktiv, ist aber für das Sprint-Ziel nicht nötig. Was ist angemessen?","adjust",0,"Der Product Owner und die Developers prüfen Nutzen und mögliche Auswirkungen gemeinsam."],
+["Mittel","Retrospektive","Die Retrospektive ergibt acht mögliche Verbesserungen. Was erhöht die Chance auf sichtbare Wirkung?","improvement",0,"Eine konkrete Maßnahme lässt sich umsetzen und im nächsten Sprint überprüfen."],
+["Mittel","Teamkonflikt","Bei einer Retrospektive gibt es unterschiedliche Sichtweisen auf einen Fehler. Welche Haltung hilft?","improvement",0,"Eine umsetzbare Verbesserung richtet den Blick auf Lernen statt Schuldzuweisung."],
+["Mittel","Arbeitsprozess","Ein wiederkehrender Engpass wird erkannt, aber niemand übernimmt die nächste Aktion. Was fehlt?","improvement",0,"Eine klar vereinbarte Maßnahme macht aus der Beobachtung einen überprüfbaren Schritt."],
+["Mittel","Lernen","Ein Team probiert einen neuen Übergabeprozess aus. Wie beurteilt es den Versuch?","improvement",0,"Das Team sollte die Wirkung der Änderung beobachten und aus Ergebnissen lernen."],
+["Mittel","Empirie","Ein sichtbarer Arbeitsstatus stimmt nicht mit der Realität überein. Welche Säule ist zuerst beeinträchtigt?","pillars",0,"Ohne Transparenz können Team und Stakeholder keine verlässlichen Prüfungen durchführen."],
+["Mittel","Empirie","Eine Prüfung deckt auf, dass die ursprüngliche Annahme falsch war. Welche Säule verlangt eine Reaktion?","pillars",2,"Anpassung nutzt Erkenntnisse, um den nächsten Schritt zu verändern."],
+["Mittel","Prognose","Wie kann das Team gewonnene Erkenntnisse aus einem Sprint für die nächste Produktentscheidung nutzen?","learning",0,"Ein überprüfbarer nächster Schritt kann Erkenntnisse in weitere Produktentscheidungen übersetzen."],
+["Mittel","Produktwert","Wie sollte die nächste Produktentscheidung auf die geringe Nutzung einer Funktion reagieren?","learning",0,"Ein gezielter Test kann klären, welche Annahme hinter der geringen Nutzung steckt."],
+["Mittel","Zusammenarbeit","Welche Maßnahme sollte das Team vereinbaren, um einen wiederkehrenden Prüfungsengpass zu verringern?","improvement",0,"Eine konkrete Verbesserung lässt sich umsetzen und anschließend auf ihre Wirkung prüfen."],
+["Mittel","Scrum-Rahmen","Warum sollte ein Team eine neue Arbeitsweise in kurzen Schritten erproben?","approach",0,"Kurze Zyklen machen Ergebnisse sichtbar und ermöglichen Anpassung."],
+["Schwer","Produktstrategie","Zwei Initiativen konkurrieren: eine verspricht kurzfristig Umsatz, die andere stützt das Product Goal. Wie sollte die Reihenfolge entschieden werden?","strategy",0,"Wert, Ausrichtung, Risiken und Evidenz müssen bewusst gegeneinander abgewogen werden."],
+["Schwer","Produktstrategie","Eine laute Stakeholdergruppe verlangt wöchentlich neue Prioritäten, während Nutzungsdaten eine andere Richtung zeigen. Was ist angemessen?","strategy",0,"Der Product Owner sollte verschiedene Evidenzquellen einordnen und die Entscheidung transparent begründen."],
+["Schwer","Product Goal","Ein neues Marktsegment eröffnet Chancen, widerspricht aber dem aktuellen Product Goal. Was sollte zuerst geprüft werden?","strategy",0,"Das Team sollte strategische Wirkung und neue Erkenntnisse abwägen, bevor es das Ziel ändert."],
+["Schwer","Produktwert","Ein teures Feature wird kaum genutzt. Die Organisation möchte aus Sorge um frühere Investitionen weiter ausbauen. Welche Entscheidung hilft?","strategy",0,"Bereits investierter Aufwand beweist keinen künftigen Nutzen; aktuelle Evidenz zählt."],
+["Schwer","Priorisierung","Ein Product Backlog enthält gleichzeitig technische Risiken, Nutzerwünsche und regulatorische Aufgaben. Wie sollte der Product Owner priorisieren?","strategy",0,"Eine transparente Abwägung von Wert, Risiko, Zielen und Pflichten ist belastbarer als eine starre Einzelregel."],
+["Schwer","Produktannahmen","Ein Team möchte eine attraktive Idee sofort umsetzen, obwohl das zugrunde liegende Problem unbestätigt ist. Was sollte es tun?","learning",0,"Ein kleiner überprüfbarer Schritt kann die Annahme testen, bevor ein großer Aufwand entsteht."],
+["Schwer","Wertentscheidung","Eine geplante Lösung ist fertig beschrieben, aber es gibt kaum Hinweise auf den Bedarf. Wie lässt sich Unsicherheit senken?","learning",0,"Frühe Tests mit Nutzenden machen Produktannahmen überprüfbar."],
+["Schwer","Zielkonflikt","Ein Ziel ist beliebt, doch ein Experiment zeigt, dass es die gewünschte Wirkung nicht erzielt. Wie sollte das Team reagieren?","strategy",0,"Entscheidungen sollten anhand der tatsächlichen Wirkung und strategischer Ziele überprüft werden."],
+["Schwer","Veränderung","Eine neue gesetzliche Vorgabe macht Teile der Produktstrategie fraglich. Welche Reaktion ist sachgerecht?","strategy",0,"Neue Rahmenbedingungen sollten in die Priorisierung und Zielprüfung einfließen."],
+["Schwer","Qualität","Ein Team erreicht das Sprint-Ziel nur, wenn es Tests aus der Definition of Done entfernt. Was ist die beste Reaktion?","quality",0,"Ein Zielergebnis ist kein Grund, den gemeinsam vereinbarten Qualitätsstandard zu verschleiern."],
+["Schwer","Inkrement","Eine Funktion besteht Code-Review, aber Integration und Nutzbarkeit wurden nicht geprüft. Wie sollte sie dargestellt werden?","quality",0,"Der tatsächliche Qualitätszustand muss transparent sein; nicht fertige Arbeit ist kein Inkrement."],
+["Schwer","Transparenz","Ein Dashboard zeigt grüne Statuswerte, obwohl bekannte Fehler die Nutzung verhindern. Was sollte das Team tun?","quality",0,"Die Realität muss sichtbar sein, damit notwendige Qualitätsarbeit und Produktentscheidungen möglich sind."],
+["Schwer","Definition of Done","Ein kurzfristiger Liefertermin steht im Konflikt mit einer wichtigen Sicherheitsprüfung. Wie sollte das Team vorgehen?","quality",0,"Sicherheitsanforderungen und tatsächlicher Fertigstellungsgrad dürfen nicht zugunsten einer Statusmeldung verborgen werden."],
+["Schwer","Produktqualität","Ein Team hat wiederholt Nacharbeit, weil Anforderungen erst nach der Integration geprüft werden. Was sollte sich ändern?","quality",0,"Frühere Prüfungen und sichtbare Qualitätskriterien verbessern die Fertigstellung statt Nacharbeit aufzuschieben."],
+["Schwer","Qualität und Wert","Eine Stakeholderin möchte einen unfertigen Eintrag im Sprint Review als fertig präsentieren. Wie antwortet das Team?","quality",0,"Ein ehrlicher Status schützt Transparenz und ermöglicht passende nächste Entscheidungen."],
+["Schwer","Compliance","Eine neue regulatorische Anforderung verlangt nachvollziehbare Nachweise, die der bisherige Qualitätsstandard nicht abbildet. Was ist nötig?","quality",0,"Die Qualitätsanforderung muss geklärt und die Definition of Done bei Bedarf passend ergänzt werden."],
+["Schwer","Technische Schulden","Das Team verschiebt regelmäßig Refactoring, um mehr Umfang zu melden. Wie sollte es damit umgehen?","quality",0,"Technische Qualität beeinflusst künftige Lieferfähigkeit und sollte als Produktarbeit sichtbar sein."],
+["Schwer","Nutzbarkeit","Ein Sprint endet mit mehreren getesteten Änderungen, von denen eine nicht integriert werden kann. Was zählt zum Inkrement?","quality",0,"Nur integrierte Arbeit, die den Qualitätsstandard erfüllt, gehört zum gemeinsamen Inkrement."],
+["Schwer","Abhängigkeiten","Drei Teams integrieren ihre Arbeit erst vor einem Jahresrelease. Welche Verbesserung senkt das Risiko am stärksten?","coordination",0,"Frühzeitige Integration macht Inkompatibilitäten rechtzeitig sichtbar."],
+["Schwer","Abhängigkeiten","Eine zentrale Plattformgruppe ist für mehrere Sprint-Ziele ein Engpass. Welche langfristige Reaktion ist sinnvoll?","coordination",0,"Abhängigkeiten und nötige Fähigkeiten sollten gemeinsam früh sichtbar gemacht werden."],
+["Schwer","Gemeinsames Inkrement","Zwei Teams verwenden unterschiedliche Qualitätsstandards für dasselbe Produkt. Was muss geklärt werden?","coordination",0,"Eine gemeinsame Definition of Done unterstützt ein integriertes Produktinkrement."],
+["Schwer","Teamstruktur","Eine Abteilung liefert nur am Monatsende an ein anderes Team. Wie kann der Lernzyklus kürzer werden?","coordination",0,"Häufigere Zusammenarbeit und Integration verkürzen Rückkopplungszeiten."],
+["Schwer","Schnittstellen","Eine externe API ist instabil und mehrere Product-Backlog-Einträge hängen davon ab. Was ist hilfreich?","coordination",0,"Die Abhängigkeit sollte sichtbar sein und in Planung sowie laufender Integration berücksichtigt werden."],
+["Schwer","Wissensaustausch","Eine Spezialistin prüft alle Änderungen, wodurch sich Arbeit staut. Was sollte das Team entwickeln?","coordination",0,"Wissensaustausch und gemeinsame Fähigkeiten verringern personengebundene Engpässe."],
+["Schwer","Abstimmung","Zwei Scrum-Teams ändern dieselbe Schnittstelle mit widersprüchlichen Annahmen. Wie beugt man Folgeproblemen vor?","coordination",0,"Frühe Abstimmung und integrierte Arbeit helfen, Widersprüche rechtzeitig aufzudecken."],
+["Schwer","Integration","Ein Team meldet seine Arbeit als fertig, obwohl sie nicht mit dem bestehenden Produkt zusammenarbeitet. Was ist die wichtigste Klärung?","coordination",0,"Fertigstellung muss sich auf ein nutzbares, integriertes Produkt beziehen."],
+["Schwer","Abhängigkeiten","Ein Sprint-Ziel hängt von einer Lieferung ab, deren Termin unsicher ist. Wie sollte das Planning damit umgehen?","coordination",0,"Die Abhängigkeit und Unsicherheit gehören sichtbar in die gemeinsame Planung."],
+["Schwer","Metriken","Die Velocity eines Teams wird zur Rangliste zwischen Teams. Welche Gefahr sollte vermieden werden?","metrics",0,"Velocity ist kontextgebunden und kann bei Ranglisten zu unerwünschtem Optimierungsverhalten führen."],
+["Schwer","Wirkungsmessung","Die Lieferfrequenz steigt, aber die Nutzung des Produkts sinkt. Welche Messperspektive fehlt?","metrics",0,"Lieferaktivität sollte mit Ergebnis- und Qualitätssignalen eingeordnet werden."],
+["Schwer","Kennzahlen","Eine Führungskraft fordert individuelle Story-Point-Ziele. Welche Alternative unterstützt Teamlernen besser?","metrics",0,"Teambezogene Trends mit Kontext vermeiden die Verwechslung von Schätzung und persönlicher Leistung."],
+["Schwer","Produktwirkung","Ein Dashboard misst erledigte Aufgaben, nicht ob ein Kundenproblem gelöst wurde. Was ist zu ergänzen?","metrics",0,"Produktwirkung erfordert Signale zum Nutzen, nicht nur zur gelieferten Aktivität."],
+["Schwer","Kennzahlen","Ein Team maximiert eine Kennzahl, obwohl sich die Qualität verschlechtert. Wie sollte es die Zahlen nutzen?","metrics",0,"Kennzahlen benötigen Kontext und ergänzende Qualitätssignale, um Fehlanreize zu erkennen."],
+["Schwer","Prognose","Ein Jahresplan enthält viele ungeprüfte technische Annahmen. Wie sollte eine Prognose kommuniziert werden?","forecast",0,"Annahmen und Risiken müssen sichtbar sein und bei neuen Erkenntnissen aktualisiert werden."],
+["Schwer","Unsicherheit","Stakeholder verlangen ein garantiertes Lieferdatum für einen noch kaum verstandenen Produktbereich. Was ist verantwortungsvoll?","forecast",0,"Eine bedingte Prognose macht Erwartungen und Unsicherheit transparent, ohne eine falsche Garantie zu geben."],
+["Schwer","Planung","Ein Team verfehlt seine Prognose wegen eines neu entdeckten Risikos. Was sollte die nächste Prognose berücksichtigen?","forecast",0,"Neue Erkenntnisse und veränderte Bedingungen machen Prognosen belastbarer."],
+["Schwer","Empirie","Ein Managementbericht macht Probleme sichtbar, aber Teams dürfen nichts daran ändern. Welche Scrum-Säule fehlt?","pillars",2,"Empirisches Arbeiten verlangt, auf überprüfte Erkenntnisse mit Anpassungen reagieren zu können."],
+["Schwer","Empirie","Das Team hält an einer technischen Annahme fest, obwohl Tests sie widerlegen. Was fehlt im Vorgehen?","pillars",2,"Überprüfung ohne Anpassung setzt die Empirie nicht vollständig um."],
+["Schwer","Transparenz","Eine Aufgabe wird als in Arbeit gezeigt, obwohl sie blockiert ist. Welche Voraussetzung für gute Entscheidungen ist beeinträchtigt?","pillars",0,"Ohne zutreffende Transparenz können andere den Zustand nicht sinnvoll beurteilen."],
+["Schwer","Scrum Master","Ein Scrum Master löst jedes Hindernis allein, statt das Team einzubeziehen. Welche Haltung sollte er stärken?","team",0,"Unterstützung sollte Selbstmanagement und nachhaltige Problemlösung im Team fördern."],
+["Schwer","Selbstmanagement","Eine Führungskraft verlangt, dass der Scrum Master täglich Aufgaben zuteilt. Was ist eine passende Reaktion?","team",0,"Developers planen ihre Arbeit selbst; Führung kann dafür klare Leitplanken schaffen."],
+["Schwer","Entscheidungen","Ein Team wartet für jede kleine technische Entscheidung auf ein entferntes Gremium. Was verbessert den Arbeitsfluss?","team",0,"Geklärte Entscheidungsspielräume ermöglichen Selbstmanagement, ohne nötige Regeln zu missachten."],
+["Schwer","Produktentdeckung","Ein Team kennt das Problem nicht genau und soll sofort eine umfassende Lösung bauen. Was ist der sinnvollste nächste Schritt?","learning",0,"Ein kleiner Test kann zuerst klären, welches Problem und welcher Nutzen tatsächlich vorliegen."],
+["Schwer","Feedback","Nutzende verwenden eine neue Funktion kaum, obwohl sie technisch fehlerfrei ist. Welche Arbeit ist am wichtigsten?","learning",0,"Das Team sollte Problemverständnis und Produktannahmen mit Nutzungsfeedback überprüfen."],
+["Schwer","Experimente","Eine wichtige Annahme ist riskant, aber ein kleiner Versuch ist möglich. Wie sollte das Team lernen?","learning",0,"Ein überprüfbarer kleiner Schritt begrenzt Aufwand und liefert früh Evidenz."],
+["Schwer","Produktannahmen","Ein Produktteam plant monatelang, bevor eine Nutzendenreaktion eingeholt wird. Was verkürzt das Risiko?","learning",0,"Frühes Feedback prüft Annahmen, bevor große Investitionen festgelegt werden."],
+["Schwer","Verbesserung","Eine Retrospektive identifiziert viele Ursachen, aber im Alltag ändert sich nichts. Was hilft am ehesten?","improvement",0,"Eine konkrete Maßnahme mit späterer Wirkungsprüfung macht Lernen handlungsfähig."],
+["Schwer","Veröffentlichung","Ein DoD-konformes Inkrement liegt vor, doch eine sofortige Veröffentlichung birgt ein hohes Betriebsrisiko. Was ist korrekt?","release",0,"Ein nutzbares Inkrement muss nicht automatisch sofort veröffentlicht werden; Zeitpunkt und Risiko sind Produktentscheidungen."],
+["Schwer","Veröffentlichung","Ein Unternehmen verwechselt die Definition of Done mit einer Freigabe am Quartalsende. Was sollte klargestellt werden?","release",0,"Die Definition of Done sichert Qualität; sie schreibt keinen Veröffentlichungstermin vor."],
+["Schwer","Produktstrategie","Ein Inkrement ist fertig, aber eine kontrollierte Veröffentlichung liefert bessere Rückmeldungen. Wie kann das Team vorgehen?","release",0,"Der Veröffentlichungszeitpunkt sollte nach Produktwert und Risiko gewählt werden."],
+["Schwer","Wert und Risiko","Ein Team könnte sofort live gehen, hat aber noch keinen Plan für die Auswirkungen auf Nutzende. Was ist angemessen?","release",0,"Eine Veröffentlichung ist eine Produktentscheidung, die Nutzen und Risiko berücksichtigen sollte."]
+];
+const BANK=DATA.map(([level,topic,question,set,answer,explanation])=>({level,topic,question,options:OPTIONS[set],answer:OPTIONS[set][answer],explanation}));
+const $=id=>document.getElementById(id);
+let session=[],answers=[],checked=[],current=0,mode='learn',selectedLevel='Alle';
+const savedSessions=new Map();
+const storagePrefix='scrumQuizSession:v1:';
+const shuffle=list=>{const out=[...list];for(let i=out.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[out[i],out[j]]=[out[j],out[i]];}return out;};
+function sessionKey(level,sessionMode){return `${level}|${sessionMode}`;}
+function storageKey(level,sessionMode){return `${storagePrefix}${level}:${sessionMode}`;}
+function setStorageStatus(message){const status=$('storageStatus');status.textContent=message;status.classList.toggle('hidden',!message);}
+function isValidSavedSession(state,level,sessionMode){if(!state||state.version!==1||state.level!==level||state.mode!==sessionMode||!Array.isArray(state.session)||!Array.isArray(state.answers)||!Array.isArray(state.checked))return false;const expected=BANK.filter(q=>level==='Alle'||q.level===level).length;if(state.session.length!==expected||state.answers.length!==expected||state.checked.length!==expected||!Number.isInteger(state.current)||state.current<0||state.current>=expected)return false;return state.session.every((q,i)=>{if(!q||typeof q!=='object')return false;const original=BANK.find(item=>item.question===q.question&&item.level===q.level);return original&&q.topic===original.topic&&q.answer===original.answer&&q.explanation===original.explanation&&Array.isArray(q.options)&&q.options.length===4&&new Set(q.options).size===4&&q.options.every(option=>original.options.includes(option))&&(state.answers[i]===null||q.options.includes(state.answers[i]))&&typeof state.checked[i]==='boolean'&&(!state.checked[i]||(sessionMode==='learn'&&state.answers[i]!==null));});}
+function readSavedSession(level,sessionMode){const key=sessionKey(level,sessionMode),cached=savedSessions.get(key);if(cached)return cached;let raw;try{raw=window.localStorage.getItem(storageKey(level,sessionMode));}catch(error){setStorageStatus('Der gespeicherte Lernstand kann in diesem Browser nicht gelesen werden.');return null;}if(!raw){setStorageStatus('');return null;}let state;try{state=JSON.parse(raw);}catch(error){setStorageStatus('Der gespeicherte Lernstand ist beschädigt und kann nicht fortgesetzt werden.');return null;}if(!isValidSavedSession(state,level,sessionMode)){setStorageStatus('Der gespeicherte Lernstand ist ungültig und kann nicht fortgesetzt werden.');return null;}setStorageStatus('');savedSessions.set(key,state);return state;}
+function saveSession(){if(!session.length)return;const state={version:1,level:selectedLevel,mode,session,answers,checked,current};savedSessions.set(sessionKey(selectedLevel,mode),state);try{window.localStorage.setItem(storageKey(selectedLevel,mode),JSON.stringify(state));setStorageStatus('');}catch(error){setStorageStatus('Der Lernstand konnte nicht dauerhaft gespeichert werden. Er bleibt nur bis zum Schließen dieser Seite erhalten.');}updateResumeButton();}
+function createSession(level,sessionMode){selectedLevel=level;mode=sessionMode;session=shuffle(BANK.filter(q=>level==='Alle'||q.level===level).map(q=>({...q,options:shuffle(q.options)})));answers=Array(session.length).fill(null);checked=Array(session.length).fill(false);current=0;saveSession();}
+function loadSession(level,sessionMode){const saved=readSavedSession(level,sessionMode);if(saved){selectedLevel=level;mode=sessionMode;session=saved.session;answers=saved.answers;checked=saved.checked;current=saved.current;}else createSession(level,sessionMode);}
+function begin(){const level=$('level').value,sessionMode=$('mode').value,existing=readSavedSession(level,sessionMode);if(existing&&existing.answers.some(answer=>answer!==null)&&!window.confirm('Für diese Auswahl gibt es bereits gespeicherten Fortschritt. „Fortsetzen“ lädt den alten Stand. Ein Neustart überschreibt ihn. Trotzdem neu starten?'))return;createSession(level,sessionMode);$('activeLevel').value=selectedLevel;$('activeMode').value=mode;$('setup').classList.add('hidden');$('result').classList.add('hidden');$('play').classList.remove('hidden');render();}
+function resumeSavedSession(){const level=$('level').value,sessionMode=$('mode').value;if(!readSavedSession(level,sessionMode))return;loadSession(level,sessionMode);$('activeLevel').value=selectedLevel;$('activeMode').value=mode;$('setup').classList.add('hidden');$('result').classList.add('hidden');$('play').classList.remove('hidden');render();}
+function updateResumeButton(){$('resume').disabled=!readSavedSession($('level').value,$('mode').value);}
+function changeSettings(){const level=$('activeLevel').value,sessionMode=$('activeMode').value;if(level===selectedLevel&&sessionMode===mode)return;saveSession();$('level').value=level;$('mode').value=sessionMode;loadSession(level,sessionMode);updateResumeButton();render();}
+function restartCurrent(){$('level').value=$('activeLevel').value;$('mode').value=$('activeMode').value;createSession($('level').value,$('mode').value);$('activeLevel').value=selectedLevel;$('activeMode').value=mode;$('setup').classList.add('hidden');$('result').classList.add('hidden');$('play').classList.remove('hidden');render();}
+function render(){
+ const q=session[current],count=answers.filter(x=>x!==null).length,verified=mode==='learn'&&checked[current],atEnd=current===session.length-1;
+ $('counter').textContent=`Frage ${current+1} von ${session.length}`;
+ $('answered').textContent=`${count} beantwortet`;
+ $('progress').style.width=`${count/session.length*100}%`;
+ $('progress').parentElement.setAttribute('aria-valuenow',String(Math.round(count/session.length*100)));
+ $('levelBadge').textContent=q.level;
+ $('topicBadge').textContent=q.topic;
+ $('modeBadge').textContent=mode==='learn'?'Lernmodus':'Prüfungsmodus';
+ $('question').textContent=q.question;
+ const box=$('answers');
+ box.replaceChildren();
+ q.options.forEach((text,i)=>{
+  const b=document.createElement('button');
+  b.type='button';
+  b.className='answer';
+  b.setAttribute('aria-pressed',String(answers[current]===text));
+  const letter=document.createElement('span');
+  letter.className='letter';
+  letter.textContent=String.fromCharCode(65+i);
+  const label=document.createElement('span');
+  label.textContent=text;
+  b.append(letter,label);
+  if(answers[current]===text)b.classList.add('selected');
+  if(verified){
+   b.disabled=true;
+   if(text===q.answer)b.classList.add('correct');
+   else if(text===answers[current])b.classList.add('incorrect');
+  }
+  b.addEventListener('click',()=>choose(text));
+  box.append(b);
+ });
+ const f=$('feedback');
+ f.className='feedback hidden';
+ f.replaceChildren();
+ if(verified){
+  const good=answers[current]===q.answer;
+  f.className=`feedback ${good?'good':'bad'}`;
+  const title=document.createElement('b');
+  title.textContent=good?'Richtig':'Noch nicht richtig';
+  const body=document.createElement('span');
+  body.textContent=`${q.explanation} Richtige Antwort: ${q.answer}`;
+  f.append(title,body);
+ }
+ $('previous').disabled=current===0;
+ $('next').disabled=mode==='learn'?answers[current]===null||atEnd&&verified:atEnd;
+ $('next').textContent='Weiter';
+ $('next').classList.toggle('hidden',atEnd&&(mode==='exam'||verified));
+ $('finish').classList.remove('hidden');
+ $('finish').disabled=!answers.some(answer=>answer!==null);
+}
+function choose(text){if(mode==='learn'&&checked[current])return;answers[current]=text;saveSession();render();}
+function advance(){if(mode==='learn'&&!checked[current]){if(answers[current]===null)return;checked[current]=true;saveSession();render();return;}if(current<session.length-1){current++;saveSession();render();}}
+function finish(){const evaluated=session.map((question,index)=>({question,index,answer:answers[index]})).filter(item=>item.answer!==null);if(!evaluated.length)return;if(evaluated.length<session.length&&!window.confirm(`Du hast ${evaluated.length} von ${session.length} Fragen beantwortet. Nur diese Fragen werden ausgewertet. Trotzdem auswerten?`))return;$('play').classList.add('hidden');const result=$('result');result.classList.remove('hidden');const correct=evaluated.filter(item=>item.answer===item.question.answer).length,pct=Math.round(correct/evaluated.length*100),byLevel={Leicht:[0,0],Mittel:[0,0],Schwer:[0,0]};evaluated.forEach(({question,answer})=>{byLevel[question.level][1]++;if(answer===question.answer)byLevel[question.level][0]++;});result.replaceChildren();const title=document.createElement('h2');title.id='result-title';title.textContent='Deine Auswertung';const score=document.createElement('div');score.className='score';score.textContent=`${pct} %`;const summary=document.createElement('p');summary.className='result-summary';summary.textContent=`${correct} richtig von ${evaluated.length} beantworteten Fragen · ${evaluated.length} von ${session.length} insgesamt bearbeitet`;const levels=document.createElement('div');levels.className='level-results';Object.entries(byLevel).filter(([,v])=>v[1]).forEach(([name,v])=>{const box=document.createElement('div');box.className='level-box';const b=document.createElement('b');b.textContent=`${v[0]} / ${v[1]}`;const span=document.createElement('span');span.textContent=name;box.append(b,span);levels.append(box);});const actions=document.createElement('div');actions.className='controls';const back=document.createElement('button');back.className='quiet';back.type='button';back.textContent='Zurück zum Quiz';back.addEventListener('click',()=>{result.classList.add('hidden');$('play').classList.remove('hidden');render();});const again=document.createElement('button');again.className='primary';again.type='button';again.textContent='Erneut versuchen';again.addEventListener('click',begin);const settings=document.createElement('button');settings.className='quiet';settings.type='button';settings.textContent='Einstellungen ändern';settings.addEventListener('click',()=>{result.classList.add('hidden');$('setup').classList.remove('hidden');});actions.append(back,again,settings);const review=document.createElement('div');review.className='review';const rh=document.createElement('h2');rh.textContent='Beantwortete Fragen';review.append(rh);evaluated.forEach(({question,index,answer:userAnswer})=>{const item=document.createElement('article');item.className='review-item';const h=document.createElement('b');h.textContent=`${index+1}. ${question.question}`;const topic=document.createElement('p');topic.className='small';topic.textContent=`${question.level} · ${question.topic}`;const answer=document.createElement('p');answer.className=userAnswer===question.answer?'correct-text':'wrong-text';answer.textContent=userAnswer===question.answer?`Deine Antwort: ${userAnswer} · Richtig`:`Deine Antwort: ${userAnswer} · Richtig: ${question.answer}`;const explanation=document.createElement('p');explanation.textContent=question.explanation;item.append(h,topic,answer,explanation);review.append(item);});result.append(title,score,summary,levels,actions,review);result.scrollIntoView({behavior:'smooth',block:'start'});}
+function finishCurrent(){
+ const selectedIndex=Array.from($('answers').children).findIndex(button=>button.classList.contains('selected'));
+ if(selectedIndex>=0){answers[current]=session[current].options[selectedIndex];saveSession();}
+ const evaluated=session.map((question,index)=>({question,index})).filter(item=>answers[item.index]!==null);
+ const correct=evaluated.filter(({question,index})=>answers[index]===question.answer).length;
+ finish();
+ if($('result').classList.contains('hidden'))return;
+ const score=$('result').querySelector('.score');
+ const scoreLabel=document.createElement('p');
+ scoreLabel.className='small';
+ scoreLabel.textContent='Trefferquote der beantworteten Fragen';
+ score.insertAdjacentElement('beforebegin',scoreLabel);
+ const totalPercentage=(correct/session.length*100).toLocaleString('de-DE',{maximumFractionDigits:1});
+ const totalContext=document.createElement('p');
+ totalContext.className='small';
+ totalContext.textContent=`Im gewählten Umfang (${selectedLevel} · ${mode==='learn'?'Lernmodus':'Prüfungsmodus'}): ${correct} von ${session.length} Fragen richtig (${totalPercentage} %).`;
+ $('result').querySelector('.result-summary').insertAdjacentElement('afterend',totalContext);
+}
+$('start').addEventListener('click',begin);$('resume').addEventListener('click',resumeSavedSession);$('level').addEventListener('change',updateResumeButton);$('mode').addEventListener('change',updateResumeButton);$('restart').addEventListener('click',restartCurrent);$('activeLevel').addEventListener('change',changeSettings);$('activeMode').addEventListener('change',changeSettings);$('previous').addEventListener('click',()=>{if(current>0){current--;saveSession();render();}});$('next').addEventListener('click',advance);$('finish').addEventListener('click',finishCurrent);updateResumeButton();
+</script>
+</body>
+</html>
